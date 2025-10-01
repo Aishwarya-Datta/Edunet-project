@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Interactive Portfolio - Create Your Professional Portfolio</title>
+    <meta name="description" content="Create beautiful, interactive portfolios instantly. Just enter your details and get a stunning digital portfolio website.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="#home" class="brand-link">Digital Interactive Portfolio</a>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <ul class="nav-menu" id="nav-menu" role="menubar">
+                <li role="none"><a href="#home" class="nav-link" role="menuitem">Home</a></li>
+                <li role="none"><a href="#generator" class="nav-link" role="menuitem">Generator</a></li>
+                <li role="none"><a href="#features" class="nav-link" role="menuitem">Features</a></li>
+                <li role="none"><a href="#demo" class="nav-link" role="menuitem">Demo</a></li>
+                <li role="none"><a href="#contact" class="nav-link" role="menuitem">Contact</a></li>
+            </ul>
+            
+            <!-- Mobile Hamburger -->
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="hero-section" role="banner">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Create Your Professional Portfolio in Minutes</h1>
+                    <p class="hero-subtitle">Transform your resume into a stunning, responsive portfolio website. No coding required - just enter your details and watch the magic happen!</p>
+                    <div class="hero-buttons">
+                        <a href="#generator" class="btn btn-primary">Start Creating</a>
+                        <a href="#demo" class="btn btn-secondary">View Demo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Generator Section -->
+    <section id="generator" class="generator-section">
+        <div class="container">
+            <h2 class="section-title">Portfolio Generator</h2>
+            <p class="section-subtitle">Fill in your details below to generate your personalized portfolio</p>
+            
+            <div class="generator-container">
+                <form id="portfolioForm" class="portfolio-form">
+                    <!-- Personal Information -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">Personal Information</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" name="fullName" required placeholder="e.g., John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="title">Professional Title *</label>
+                                <input type="text" id="title" name="title" required placeholder="e.g., Software Developer">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="bio">Bio/Introduction *</label>
+                                <textarea id="bio" name="bio" required placeholder="Brief introduction about yourself and your expertise..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills Section -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">Skills</h3>
+                        <div class="skills-input">
+                            <div class="form-group">
+                                <label for="languages">Programming Languages</label>
+                                <input type="text" id="languages" name="languages" placeholder="e.g., Python, JavaScript, Java (comma separated)">
+                            </div>
+                            <div class="form-group">
+                                <label for="frameworks">Frameworks/Libraries</label>
+                                <input type="text" id="frameworks" name="frameworks" placeholder="e.g., React, Node.js, Django (comma separated)">
+                            </div>
+                            <div class="form-group">
+                                <label for="tools">Tools</label>
+                                <input type="text" id="tools" name="tools" placeholder="e.g., Git, Docker, VS Code (comma separated)">
+                            </div>
+                            <div class="form-group">
+                                <label for="databases">Databases</label>
+                                <input type="text" id="databases" name="databases" placeholder="e.g., MySQL, MongoDB (comma separated)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projects Section -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">Projects</h3>
+                        <div id="projectsContainer">
+                            <div class="project-item">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Project Title</label>
+                                        <input type="text" name="projectTitle" placeholder="e.g., E-commerce Website">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Technologies</label>
+                                        <input type="text" name="projectTech" placeholder="e.g., React, Node.js, MongoDB">
+                                    </div>
+                                    <div class="form-group full-width">
+                                        <label>Description</label>
+                                        <textarea name="projectDesc" placeholder="Brief description of the project..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-secondary" onclick="addProject()">Add Another Project</button>
+                    </div>
+
+                    <!-- Experience Section -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">Experience/Achievements</h3>
+                        <div id="experienceContainer">
+                            <div class="experience-item">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Title/Achievement</label>
+                                        <input type="text" name="expTitle" placeholder="e.g., Software Developer Intern">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Organization/Event</label>
+                                        <input type="text" name="expOrg" placeholder="e.g., Tech Company Inc.">
+                                    </div>
+                                    <div class="form-group full-width">
+                                        <label>Description</label>
+                                        <textarea name="expDesc" placeholder="Description of your role or achievement..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-secondary" onclick="addExperience()">Add Another Experience</button>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">Contact Information</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                            </div>
+                            <div class="form-group">
+                                <label for="location">Location</label>
+                                <input type="text" id="location" name="location" placeholder="City, Country">
+                            </div>
+                            <div class="form-group">
+                                <label for="linkedin">LinkedIn</label>
+                                <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                            </div>
+                            <div class="form-group">
+                                <label for="github">GitHub</label>
+                                <input type="url" id="github" name="github" placeholder="https://github.com/yourusername">
+                            </div>
+                            <div class="form-group">
+                                <label for="website">Personal Website</label>
+                                <input type="url" id="website" name="website" placeholder="https://yourwebsite.com">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-large">Generate My Portfolio</button>
+                        <button type="button" class="btn btn-secondary" onclick="loadSampleData()">Load Sample Data</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose Our Digital Interactive Portfolio?</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Lightning Fast</h3>
+                    <p class="feature-description">Generate your portfolio in seconds, not hours. No coding knowledge required.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">Fully Responsive</h3>
+                    <p class="feature-description">Your portfolio looks perfect on all devices - desktop, tablet, and mobile.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">Modern Design</h3>
+                    <p class="feature-description">Clean, professional design with smooth animations and modern aesthetics.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">♿</div>
+                    <h3 class="feature-title">Accessible</h3>
+                    <p class="feature-description">Built with accessibility in mind, ensuring everyone can view your portfolio.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔧</div>
+                    <h3 class="feature-title">Customizable</h3>
+                    <p class="feature-description">Easy to customize colors, fonts, and layout to match your personal brand.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3 class="feature-title">Download Ready</h3>
+                    <p class="feature-description">Get complete HTML, CSS, and JS files ready to deploy anywhere.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section (Aishwarya's Portfolio) -->
+    <section id="demo" class="demo-section">
+        <div class="container">
+            <h2 class="section-title">Live Demo</h2>
+            <p class="section-subtitle">See what your generated portfolio could look like</p>
+            
+            <div class="demo-container">
+                <div class="demo-header">
+                    <div class="demo-controls">
+                        <span class="demo-dot"></span>
+                        <span class="demo-dot"></span>
+                        <span class="demo-dot"></span>
+                    </div>
+                    <span class="demo-url">portfolio-demo.html</span>
+                </div>
+                <div class="demo-content" id="demoContent">
+                    <!-- This will be populated with the generated portfolio -->
+                    <div class="demo-placeholder">
+                        <div class="demo-hero">
+                            <h1>Aishwarya D</h1>
+                            <p>Final-year B.Tech CSE (AI & ML) student passionate about AI/ML, building intelligent applications, and solving real-world problems.</p>
+                            <div class="demo-buttons">
+                                <span class="demo-btn">View Projects</span>
+                                <span class="demo-btn secondary">Get In Touch</span>
+                            </div>
+                        </div>
+                        <div class="demo-sections">
+                            <div class="demo-section">
+                                <h3>Skills</h3>
+                                <div class="demo-skills">
+                                    <span class="demo-skill">Python</span>
+                                    <span class="demo-skill">JavaScript</span>
+                                    <span class="demo-skill">React</span>
+                                </div>
+                            </div>
+                            <div class="demo-section">
+                                <h3>Projects</h3>
+                                <div class="demo-projects">
+                                    <div class="demo-project">AI Chatbot</div>
+                                    <div class="demo-project">Web App</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="demo-actions">
+                <button class="btn btn-primary" onclick="generateSamplePortfolio()">Generate This Portfolio</button>
+                <button class="btn btn-secondary" onclick="viewFullDemo()">View Full Demo</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get Started Today</h2>
+            <p class="section-subtitle">Ready to create your professional portfolio?</p>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">🚀</div>
+                        <div class="contact-details">
+                            <h3>Start Creating</h3>
+                            <p>Use our generator to create your portfolio in minutes</p>
+                            <a href="#generator" class="btn btn-primary">Get Started</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💡</div>
+                        <div class="contact-details">
+                            <h3>Need Help?</h3>
+                            <p>Check our documentation or contact support</p>
+                            <a href="mailto:support@portfoliogen.com" class="btn btn-secondary">Contact Support</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">⭐</div>
+                        <div class="contact-details">
+                            <h3>Premium Features</h3>
+                            <p>Unlock advanced customization and hosting options</p>
+                            <a href="#" class="btn btn-primary">Go Premium</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Generated Portfolio Modal -->
+    <div class="modal-overlay" id="portfolioModal">
+        <div class="modal portfolio-modal">
+            <div class="modal-header">
+                <h3>Your Portfolio is Ready!</h3>
+                <button class="modal-close" onclick="closePortfolioModal()">&times;</button>
+            </div>
+            <div class="modal-content">
+                <div class="portfolio-preview" id="portfolioPreview">
+                    <!-- Generated portfolio will be inserted here -->
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" onclick="downloadPortfolio()">Download Files</button>
+                    <button class="btn btn-secondary" onclick="copyPortfolioCode()">Copy Code</button>
+                    <button class="btn btn-secondary" onclick="editPortfolio()">Edit Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Digital Interactive Portfolio. Create beautiful portfolios in minutes.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
